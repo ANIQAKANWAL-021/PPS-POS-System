@@ -105,18 +105,39 @@ def home():
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
+    error = None
+    error_field = None
+    last_ident = ""
+
     if request.method == "POST":
-        ident = request.form["username"].strip()
+        ident = request.form.get("username", "").strip()
+        pw = request.form.get("password", "")
+        last_ident = ident
+
         u = User.query.filter(
-            ((User.username == ident) | (User.email == ident)),
-            User.active == True
+            (User.username == ident) | (User.email == ident)
         ).first()
-        if u and check_password_hash(u.password, request.form["password"]):
+
+        if not u:
+            error = "You are not registered yet. Please register first."
+            error_field = "both"
+        elif not u.active:
+            error = "Your account has been disabled by the admin."
+            error_field = "username"
+        elif not check_password_hash(u.password, pw):
+            error = "Incorrect password. Please try again."
+            error_field = "password"
+        else:
             session.clear()
             session["uid"] = u.id
             return redirect(url_for("home"))
-        flash("Wrong username/email or password.")
-    return render_template("login.html")
+
+    return render_template(
+        "login.html",
+        error=error,
+        error_field=error_field,
+        last_ident=last_ident,
+    )
 
 @app.route("/login/google")
 def google_login():
