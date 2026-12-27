@@ -381,7 +381,7 @@
     </div>
     <h1>Products</h1>
     <div class="header-line"></div>
-    <img src="{{ url_for('static', filename='grocires.png') }}" alt="AAS Groceries Mart" class="header-bag">
+    <img src="{{ url_for('static', filename='groceries.png') }}" alt="AAS Groceries Mart" class="header-bag">
   </div>
 
   <form method="post" enctype="multipart/form-data" class="form-card">
@@ -520,7 +520,7 @@
             {% if 'bev' in c.name|lower or 'drink' in c.name|lower %}
               <img src="{{ url_for('static', filename='product.png') }}" alt="{{ c.name }}" class="ui-ico cat" onerror="this.src='{{ url_for('static', filename='product 2.png') }}';">
             {% elif 'groc' in c.name|lower %}
-              <img src="{{ url_for('static', filename='grocires.png') }}" alt="{{ c.name }}" class="ui-ico cat" onerror="this.src='{{ url_for('static', filename='product 2.png') }}';">
+              <img src="{{ url_for('static', filename='groceries.png') }}" alt="{{ c.name }}" class="ui-ico cat" onerror="this.src='{{ url_for('static', filename='product 2.png') }}';">
             {% else %}
               <img src="{{ url_for('static', filename='product 1.png') }}" alt="{{ c.name }}" class="ui-ico cat" onerror="this.src='{{ url_for('static', filename='product 2.png') }}';">
             {% endif %}
