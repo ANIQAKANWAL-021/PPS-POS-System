@@ -450,6 +450,20 @@
     transform: scale(1.02);
     box-shadow: 0 6px 14px rgba(120, 149, 72, 0.18);
   }
+  .code-wrap { position: relative; margin-bottom: 12px; }
+  .code-wrap input { margin-bottom: 0; padding-right: 65px; }
+  .send-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #789548; /* Olive Green */
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
   .terms {
     display: flex;
     align-items: flex-start;
@@ -607,8 +621,17 @@
         <label class="reg-label">Full Name / Username</label>
         <input name="username" class="reg-input" placeholder="Full name" required autocomplete="username">
 
+        <label class="reg-label">Phone Number</label>
+        <input name="phone" type="tel" class="reg-input" placeholder="(+92)" autocomplete="tel">
+
         <label class="reg-label">Email <span style="color:#969288; font-weight:400;">(Optional)</span></label>
         <input name="email" type="email" class="reg-input" placeholder="example@gmail.com" autocomplete="email">
+
+        <label class="reg-label">Verification Code</label>
+        <div class="code-wrap">
+          <input id="vcode" name="code" class="reg-input" placeholder="Verification code">
+          <button type="button" class="send-btn" onclick="sendCode()">Send</button>
+        </div>
 
         <label class="reg-label">Password</label>
         <div class="input-box" style="margin-bottom: 8px;">
@@ -652,6 +675,11 @@
     const show = typeof force === 'boolean' ? force : pw.type === 'password';
     pw.type = show ? 'text' : 'password';
     chk.checked = show;
+  }
+  function sendCode() {
+    const code = Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('vcode').value = code;
+    alert('Demo verification code: ' + code);
   }
   function switchView(view) {
     document.getElementById('login-view').style.display = view === 'register' ? 'none' : 'block';
