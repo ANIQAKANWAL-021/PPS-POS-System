@@ -27,9 +27,13 @@ GST = Decimal("0.18")
 MAX_DISCOUNT = 20
 
 app = Flask(__name__)
+db_url = os.getenv("DATABASE_URL")
+if not db_url:
+    db_url = "sqlite:////tmp/pos.db" if os.environ.get("VERCEL") else "sqlite:///pos.db"
+
 app.config.update(
     SECRET_KEY="aas-groceries-mart-secret-key-2026",
-    SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL", "sqlite:///pos.db"),
+    SQLALCHEMY_DATABASE_URI=db_url,
 )
 db.init_app(app)
 IMG_DIR = os.path.join(app.static_folder, "products")
